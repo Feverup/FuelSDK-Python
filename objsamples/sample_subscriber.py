@@ -17,7 +17,7 @@ try:
     postResponse = postSub.post()
     print('Post Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponse.message))
+    print('Message: ' + str(postResponsstr(e)))
     print('Result Count: ' + str(len(postResponse.results)))
     print('Results: ' + str(postResponse.results))
     
@@ -30,7 +30,7 @@ try:
     getResponse = getSub.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('Results Length: ' + str(len(getResponse.results)))
     print('Results: ' + str(getResponse.results))
@@ -43,7 +43,7 @@ try:
     patchResponse = patchSub.patch()
     print('Patch Status: ' + str(patchResponse.status))
     print('Code: ' + str(patchResponse.code))
-    print('Message: ' + str(patchResponse.message))
+    print('Message: ' + str(patchResponsstr(e)))
     print('Result Count: ' + str(len(patchResponse.results)))
     print('Results: ' + str(patchResponse.results))
     
@@ -56,7 +56,7 @@ try:
     getResponse = getSub.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('Results Length: ' + str(len(getResponse.results)))
     print('Results: ' + str(getResponse.results))
@@ -69,7 +69,7 @@ try:
     deleteResponse = deleteSub.delete()
     print('Delete Status: ' + str(deleteResponse.status))
     print('Code: ' + str(deleteResponse.code))
-    print('Message: ' + str(deleteResponse.message))
+    print('Message: ' + str(deleteResponsstr(e)))
     print('Results Length: ' + str(len(deleteResponse.results)))
     print('Results: ' + str(deleteResponse.results))
     
@@ -82,7 +82,7 @@ try:
     getResponse = getSub.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('Results Length: ' + str(len(getResponse.results)))
     print('Results: ' + str(getResponse.results))
@@ -92,30 +92,30 @@ try:
     # Do not run the "Retrieve All Subscribers" request for testing if you have more than 100,000 records in your account as it will take a long time to complete.
 
     # Retrieve All Subcribers with GetMoreResults
-    print '>>> Retrieve All Subcribers with GetMoreResults'
+    print('>>> Retrieve All Subcribers with GetMoreResults')
     getSub = ET_Client.ET_Subscriber()
     getSub.auth_stub = stubObj
     getSub.props = ["SubscriberKey", "EmailAddress", "Status"]
     getResponse = getSub.get()
-    print 'Retrieve Status: ' + str(getResponse.status)
-    print 'Code: ' + str(getResponse.code)
-    print 'Message: ' + str(getResponse.message)
-    print 'MoreResults: ' + str(getResponse.more_results)
-    print 'RequestID: ' + str(getResponse.request_id)
-    print 'Results Length: ' + str(len(getResponse.results))
-    #print 'Results: ' + str(getResponse.results)
+    print('Retrieve Status: ') + str(getResponse.status)
+    print('Code: ') + str(getResponse.code)
+    print('Message: ') + str(getResponsstr(e))
+    print('MoreResults: ') + str(getResponse.more_results)
+    print('RequestID: ') + str(getResponse.request_id)
+    print('Results Length: ') + str(len(getResponse.results))
+    #print('Results: ') + str(getResponse.results)
 
     while getResponse.more_results: 
-        print '>>> Continue Retrieve All Subcribers with GetMoreResults'
+        print('>>> Continue Retrieve All Subcribers with GetMoreResults')
         getResponse = getSub.getMoreResults()
-        print 'Retrieve Status: ' + str(getResponse.status)
-        print 'Code: ' + str(getResponse.code)
-        print 'Message: ' + str(getResponse.message)
-        print 'MoreResults: ' + str(getResponse.more_results)
-        print 'RequestID: ' + str(getResponse.request_id)
-        print 'Results Length: ' + str(len(getResponse.results))
+        print('Retrieve Status: ') + str(getResponse.status)
+        print('Code: ') + str(getResponse.code)
+        print('Message: ') + str(getResponsstr(e))
+        print('MoreResults: ') + str(getResponse.more_results)
+        print('RequestID: ') + str(getResponse.request_id)
+        print('Results Length: ') + str(len(getResponse.results))
     '''
 
 except Exception as e:
-    print('Caught exception: ' + str(e.message))
+    print('Caught exception: ' + str(str(e)))
     print(e.backtrace)

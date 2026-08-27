@@ -13,11 +13,11 @@ try:
     getResponse = de.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('RequestID: ' + str(getResponse.request_id))
     print('Results Length: ' + str(len(getResponse.results)))
-    #print 'Results: ' + str(getResponse.results)
+    #print('Results: ') + str(getResponse.results)
 
     # Get all of the DataExtensions in an Account belonging to a specific sub account
     print('>>> Get all of the DataExtensions in an Account belonging to a specific sub account')
@@ -28,11 +28,11 @@ try:
     getResponse = de.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('RequestID: ' + str(getResponse.request_id))
     print('Results Length: ' + str(len(getResponse.results)))
-    #print 'Results: ' + str(getResponse.results)
+    #print('Results: ') + str(getResponse.results)
 
     # Specify a name for the data extension that will be used for testing
     # Note: Name and CustomerKey will be the same value
@@ -50,7 +50,7 @@ try:
     postResponse = de2.post()
     print('Post Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponse.message))
+    print('Message: ' + str(postResponsstr(e)))
     print('Results: ' + str(postResponse.results))
     # Update DE to add new field
     print('>>> Update DE to add new field')
@@ -61,7 +61,7 @@ try:
     patchResponse = de3.patch()
     print('Patch Status: ' + str(patchResponse.status))
     print('Code: ' + str(patchResponse.code))
-    print('Message: ' + str(patchResponse.message))
+    print('Message: ' + str(patchResponsstr(e)))
     print('Results: ' + str(patchResponse.results))
 
 
@@ -75,7 +75,7 @@ try:
     getResponse = myDEColumn.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('RequestID: ' + str(getResponse.request_id))
     print('Results Length: ' + str(len(getResponse.results)))
@@ -91,7 +91,7 @@ try:
     postResponse = de4.post()
     print('Post Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponse.message))
+    print('Message: ' + str(postResponsstr(e)))
     print('Results: ' + str(postResponse.results))
 
     # Add a row to a data extension (Using Name)
@@ -103,7 +103,7 @@ try:
     postResponse = de4.post()
     print('Post Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponse.message))
+    print('Message: ' + str(postResponsstr(e)))
     print('Results: ' + str(postResponse.results))
 
     # Retrieve all rows
@@ -115,7 +115,7 @@ try:
     getResponse = row.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('RequestID: ' + str(getResponse.request_id))
     print('Results Length: ' + str(len(getResponse.results)))
@@ -130,7 +130,7 @@ try:
     postResponse = de4.patch()
     print('Patch Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponse.message))
+    print('Message: ' + str(postResponsstr(e)))
     print('Results: ' + str(postResponse.results))
 
     # Retrieve only updated row
@@ -143,7 +143,7 @@ try:
     getResponse = row.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('RequestID: ' + str(getResponse.request_id))
     print('Results Length: ' + str(len(getResponse.results)))
@@ -158,7 +158,7 @@ try:
     deleteResponse = de4.delete()
     print('Delete Status: ' + str(deleteResponse.status))
     print('Code: ' + str(deleteResponse.code))
-    print('Message: ' + str(deleteResponse.message))
+    print('Message: ' + str(deleteResponsstr(e)))
     print('Results: ' + str(deleteResponse.results))
 
     # Delete a Data Extension
@@ -169,7 +169,7 @@ try:
     delResponse = de5.delete()
     print('Delete Status: ' + str(delResponse.status))
     print('Code: ' + str(delResponse.code))
-    print('Message: ' + str(delResponse.message))
+    print('Message: ' + str(delResponsstr(e)))
     print('Results: ' + str(delResponse.results))
 
 
@@ -182,22 +182,22 @@ try:
     getResponse = row.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponse.message))
+    print('Message: ' + str(getResponsstr(e)))
     print('MoreResults: ' + str(getResponse.more_results))
     print('RequestID: ' + str(getResponse.request_id))
     print('Results Length: ' + str(len(getResponse.results)))
-    #print 'Results: ' + str(getResponse.results)
+    #print('Results: ') + str(getResponse.results)
 
     while getResponse.more_results: 
         print('>>> Continue Retrieve lots of rows with moreResults')
         getResponse = row.getMoreResults()
         print('Retrieve Status: ' + str(getResponse.status))
         print('Code: ' + str(getResponse.code))
-        print('Message: ' + str(getResponse.message))
+        print('Message: ' + str(getResponsstr(e)))
         print('MoreResults: ' + str(getResponse.more_results))
         print('RequestID: ' + str(getResponse.request_id))
         print('Results Length: ' + str(len(getResponse.results)))
 
 except Exception as e:
-    print('Caught exception: ' + str(e.message))
+    print('Caught exception: ' + str(str(e)))
     print(e)

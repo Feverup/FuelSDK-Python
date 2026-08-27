@@ -16,7 +16,7 @@ try:
     getResponse = getBounceEvent.get()
     print ('Retrieve Status: ' + str(getResponse.status) )
     print ('Code: ' + str(getResponse.code) )
-    print ('Message: ' + str(getResponse.message) )
+    print ('Message: ' + str(getResponsstr(e)) )
     print ('MoreResults: ' + str(getResponse.more_results) )
     print ('RequestID: ' + str(getResponse.request_id) )
     print ('Results Length: ' + str(len(getResponse.results)) )
@@ -27,39 +27,39 @@ try:
         getResponse = getBounceEvent.getMoreResults()
         print ('Retrieve Status: ' + str(getResponse.status))
         print ('Code: ' + str(getResponse.code))
-        print ('Message: ' + str(getResponse.message))
+        print ('Message: ' + str(getResponsstr(e)))
         print ('MoreResults: ' + str(getResponse.more_results))
         print ('RequestID: ' + str(getResponse.request_id))
         print ('Results Length: ' + str(len(getResponse.results)))
     
     #  The following request could potentially bring back large amounts of data if run against a production account    
     '''
-    print '>>> Retrieve All BounceEvents with GetMoreResults'
+    print('>>> Retrieve All BounceEvents with GetMoreResults')
     getBounceEvent = ET_BounceEvent.new()
     getBounceEvent.auth_stub = stubObj    
     getBounceEvent.props = ["SendID","SubscriberKey","EventDate","Client.ID","EventType","BatchID","TriggeredSendDefinitionObjectID","PartnerKey"]    
     getResponse = getBounceEvent.get
-    print 'Retrieve Status: ' + str(getResponse.status)
-    print 'Code: ' + str(getResponse.code)
-    print 'Message: ' + str(getResponse.message)
-    print 'MoreResults: ' + str(getResponse.more_results)
-    print 'RequestID: ' + str(getResponse.request_id)
-    print 'Results Length: ' + str(len(getResponse.results))
+    print('Retrieve Status: ') + str(getResponse.status)
+    print('Code: ') + str(getResponse.code)
+    print('Message: ') + str(getResponsstr(e))
+    print('MoreResults: ') + str(getResponse.more_results)
+    print('RequestID: ') + str(getResponse.request_id)
+    print('Results Length: ') + str(len(getResponse.results))
     # Since this could potentially return a large number of results, we do not want to print the results
-    #print 'Results: ' + str(getResponse.results)
+    #print('Results: ') + str(getResponse.results)
     
     while getResponse.moreResults do 
-        print '>>> Continue Retrieve All BounceEvents with GetMoreResults'
+        print('>>> Continue Retrieve All BounceEvents with GetMoreResults')
         getResponse = getBounceEvent.getMoreResults
-        print 'Retrieve Status: ' + str(getResponse.status)
-        print 'Code: ' + str(getResponse.code)
-        print 'Message: ' + str(getResponse.message)
-        print 'MoreResults: ' + str(getResponse.more_results)
-        print 'RequestID: ' + str(getResponse.request_id)
-        print 'Results Length: ' + str(len(getResponse.results))
+        print('Retrieve Status: ') + str(getResponse.status)
+        print('Code: ') + str(getResponse.code)
+        print('Message: ') + str(getResponsstr(e))
+        print('MoreResults: ') + str(getResponse.more_results)
+        print('RequestID: ') + str(getResponse.request_id)
+        print('Results Length: ') + str(len(getResponse.results))
     end 
     '''
 
 except Exception as e:
-    print ('Caught exception: ' + e.message)
+    print ('Caught exception: ' + str(e))
     print (e)
