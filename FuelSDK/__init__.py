@@ -1,4 +1,4 @@
-__version__ = '1.3.0'
+from FuelSDK.constants import __version__, USER_AGENT
 
 # Runtime patch the suds library
 from FuelSDK.suds_patch import _PropertyAppender

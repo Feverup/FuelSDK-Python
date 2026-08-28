@@ -16,7 +16,7 @@ try:
     print('Message: ' + str(getResponse.message))
     print('MoreResults: ' + str(getResponse.more_results))
     print('Results Count: ' + str(len(getResponse.results)))
-    #print 'Results: ' + str(getResponse.results)
+    #print('Results: ' + str(getResponse.results)
             
     # Specify the name of a TriggeredSend that was setuprint for testing 
     # Do not use a production Triggered Send Definition
@@ -119,5 +119,5 @@ try:
     print('Results: ' + str(deleteResponse.results))
 
 except Exception as e:
-    print('Caught exception: ' + e.message)
+    print('Caught exception: ' + str(e))
     print(e)

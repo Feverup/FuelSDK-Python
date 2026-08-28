@@ -15,7 +15,7 @@ try:
     print('Message: ' + str(getResponse.message))
     print('MoreResults: ' + str(getResponse.more_results))
     print('Results Length: ' + str(len(getResponse.results)))
-    #print 'Results: ' + str(getResponse.results)
+    #print('Results: ' + str(getResponse.results)
 
     while getResponse.more_results: 
         print('>>> Continue Retrieve All Folder with GetMoreResults')
@@ -126,5 +126,5 @@ try:
     print('Results: ' + str(getResponse.results))
 
 except Exception as e:
-    print('Caught exception: ' + str(e.message))
+    print('Caught exception: ' + str(e))
     print(e)

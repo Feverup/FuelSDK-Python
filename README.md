@@ -1,10 +1,17 @@
-# FuelSDK-Python v1.3.0
+# FuelSDK-Python v2.0.0
 
 Feverup's fork of Salesforce Marketing Cloud Fuel SDK for Python
 
 ## Overview
 
 The Fuel SDK for Python provides easy access to Salesforce Marketing Cloud's Fuel API Family services, including a collection of REST APIs and a SOAP API. These APIs provide access to Salesforce Marketing Cloud functionality via common collection types such as array/hash.
+
+New Features in Version 2.0.0
+------------
+* Python 3.11–3.14 support
+* Replaced unmaintained `suds-jurko` with the community-maintained [`suds`](https://pypi.org/project/suds/) package (suds-community)
+* PyJWT 2.x compatibility
+* Offline unit tests and GitHub Actions CI
 
 New Features in Version 1.3.0
 ------------
@@ -171,11 +178,11 @@ list.auth_stub = myClient
 response = list.get()
 
 # Print out the results for viewing
-print 'Post Status: ' + str(response.status)
-print 'Code: ' + str(response.code)
-print 'Message: ' + str(response.message)
-print 'Result Count: ' + str(len(response.results))
-print 'Results: ' + str(response.results)
+print('Post Status: ' + str(response.status))
+print('Code: ' + str(response.code))
+print('Message: ' + str(response.message))
+print('Result Count: ' + str(len(response.results)))
+print('Results: ' + str(response.results))
 ```
 
 
@@ -257,10 +264,23 @@ Using this wsdl file also resolves [issue:81](https://github.com/salesforce-mark
 If you would like to help contribute to the FuelSDK-Python project, checkout the code from the [GitHub project page](https://github.com/salesforce-marketingcloud/FuelSDK-Python). The use of [virtualenvwrapper](http://virtualenvwrapper.readthedocs.org/) is highly recommended. After installing virtualenvwrapper you can run the following commands to setup a sandbox for development.
 
 ```
-git clone git@github.com:salesforce-marketingcloud/FuelSDK-Python.git
+git clone git@github.com:Feverup/FuelSDK-Python.git
 mkvirtualenv FuelSDK-Python
 cd FuelSDK-Python
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
+pip install -e .
+```
+
+Run the offline test suite:
+
+```
+pytest tests/
+```
+
+To run live Marketing Cloud integration tests, configure `config.python` (or environment variables) and set `FUELSDK_LIVE_TESTS=1`:
+
+```
+FUELSDK_LIVE_TESTS=1 pytest tests/test_live_et_client.py FuelSDK/Public_WebAppTests/test_ET_Client.py
 ```
 
 You will then have a sandbox which includes all dependencies for doing development on FuelSDK-Python.  
@@ -274,60 +294,19 @@ On Windows:
 
 ## Requirements
 
-Python 3.3.x
+Python 3.11+ (tested on 3.11, 3.12, 3.13, and 3.14)
 
 Libraries:
 
-* pyjwt
+* PyJWT (2.x)
 * requests
-* suds
+* suds (community fork, `suds>=1.2.0` on PyPI)
 
-### Custom Suds Changes (Deprecated)
+### Suds runtime patches
 
-**Note**: Suds is now patched at runtime when importing the FuelSDK. You no longer need to edit the library. Please be aware of the change.
+FuelSDK applies small runtime patches to suds when the package is imported (see `FuelSDK/suds_patch.py` and `FuelSDK/__init__.py`). You do **not** need to install or modify `suds-jurko` manually.
 
-The default Suds 0.4 Package that is available for download needs to have a couple small fixes applied in order for it to fully support the Fuel SDK. Please update your suds installation using the following instructions:
-Suds-jurko 0.6 supports Python 3.x.x
-
-- Download the suds package source from https://pypi.python.org/pypi/suds-jurko/0.6
-- Open the file located wihin the uncompressed files at: `suds\mx\appender.py`
-- At line 223, the following lines will be present:
-```python
-child.setText(p.get())
-parent.append(child)
-for item in p.items():
-  cont = Content(tag=item[0], value=item[1])
-  Appender.append(self, child, cont)
-```
-
-- Replace those lines with:
-```python
-child_value = p.get()
-if(child_value is None):
-  pass
-else:
-  child.setText(child_value)
-  parent.append(child)
-  for item in p.items():
-    cont = Content(tag=item[0], value=item[1])
-    Appender.append(self, child, cont)
-```
-
-- Open the file located wihin the uncompressed files at `suds\bindings\document.py`
-- After line 62 which reads:
-```python
-n += 1
-```
-
-- Add the following lines:
-```python
-if value is None:
-  continue
-```
-- Install Suds by running the command
-```
-python setup.py install
-``
+The historical instructions for downloading `suds-jurko` 0.6 and editing files under `site-packages` are obsolete as of v2.0.0.
 
 ## Copyright and license
 Copyright (c) 2017 Salesforce

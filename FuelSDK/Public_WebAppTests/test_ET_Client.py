@@ -1,8 +1,14 @@
-from unittest import TestCase
+import os
+import unittest
+
 from FuelSDK import ET_Client
 
 
-class TestET_Client(TestCase):
+@unittest.skipUnless(
+    os.environ.get('FUELSDK_LIVE_TESTS') == '1',
+    'Set FUELSDK_LIVE_TESTS=1 and configure credentials to run live tests.',
+)
+class TestET_Client(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):

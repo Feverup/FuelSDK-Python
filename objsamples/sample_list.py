@@ -91,6 +91,6 @@ try:
         print('Results: ' + str(getResponse.results))
 
 except Exception as e:
-    print('Caught exception: ' + str(e.message))
+    print('Caught exception: ' + str(e))
 
 
