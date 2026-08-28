@@ -8,7 +8,7 @@ The Fuel SDK for Python provides easy access to Salesforce Marketing Cloud's Fue
 
 New Features in Version 2.0.0
 ------------
-* Python 3.11–3.13 support
+* Python 3.11–3.14 support
 * Replaced unmaintained `suds-jurko` with the community-maintained [`suds`](https://pypi.org/project/suds/) package (suds-community)
 * PyJWT 2.x compatibility
 * Offline unit tests and GitHub Actions CI
@@ -294,7 +294,7 @@ On Windows:
 
 ## Requirements
 
-Python 3.11+ (tested on 3.11, 3.12, and 3.13)
+Python 3.11+ (tested on 3.11, 3.12, 3.13, and 3.14)
 
 Libraries:
 
