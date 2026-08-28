@@ -14,7 +14,7 @@ try:
     postResponse = postAttribute.post()
     print('Post Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponsstr(e)))
+    print('Message: ' + str(postResponse.message))
     print('Result Count: ' + str(len(postResponse.results)))
     print('Results: ' + str(postResponse.results))
 

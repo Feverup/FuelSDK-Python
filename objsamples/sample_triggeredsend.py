@@ -13,10 +13,10 @@ try:
     getResponse = getTS.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponsstr(e)))
+    print('Message: ' + str(getResponse.message))
     print('MoreResults: ' + str(getResponse.more_results))
     print('Results Count: ' + str(len(getResponse.results)))
-    #print('Results: ') + str(getResponse.results)
+    #print('Results: ' + str(getResponse.results)
             
     # Specify the name of a TriggeredSend that was setuprint for testing 
     # Do not use a production Triggered Send Definition
@@ -32,7 +32,7 @@ try:
     patchResponse = patchTrig.patch()
     print('Patch Status: ' + str(patchResponse.status))
     print('Code: ' + str(patchResponse.code))
-    print('Message: ' + str(patchResponsstr(e)))
+    print('Message: ' + str(patchResponse.message))
     print('Result Count: ' + str(len(patchResponse.results)))
     print('Results: ' + str(patchResponse.results))
     
@@ -46,7 +46,7 @@ try:
     getResponse = getTS.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponsstr(e)))
+    print('Message: ' + str(getResponse.message))
     print('MoreResults: ' + str(getResponse.more_results))
     print('Results Count: ' + str(len(getResponse.results)))
     print('Results: ' + str(getResponse.results))
@@ -59,7 +59,7 @@ try:
     patchResponse = patchTrig.patch()
     print('Patch Status: ' + str(patchResponse.status))
     print('Code: ' + str(patchResponse.code))
-    print('Message: ' + str(patchResponsstr(e)))
+    print('Message: ' + str(patchResponse.message))
     print('Result Count: ' + str(len(patchResponse.results)))
     print('Results: ' + str(patchResponse.results))
     
@@ -72,7 +72,7 @@ try:
     getResponse = getTS.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponsstr(e)))
+    print('Message: ' + str(getResponse.message))
     print('MoreResults: ' + str(getResponse.more_results))
     print('Results Count: ' + str(len(getResponse.results)))
     print('Results: ' + str(getResponse.results))
@@ -87,7 +87,7 @@ try:
     sendResponse = sendTrig.send()
     print('Send Status: ' + str(sendResponse.status))
     print('Code: ' + str(sendResponse.code))
-    print('Message: ' + str(sendResponsstr(e)))
+    print('Message: ' + str(sendResponse.message))
     print('Result Count: ' + str(len(sendResponse.results)))
     print('Results: ' + str(sendResponse.results))
     
@@ -102,7 +102,7 @@ try:
     postResponse = postTrig.post()
     print('Post Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponsstr(e)))
+    print('Message: ' + str(postResponse.message))
     print('Result Count: ' + str(len(postResponse.results)))
     print('Results: ' + str(postResponse.results))
     
@@ -114,7 +114,7 @@ try:
     deleteResponse = deleteTrig.delete()
     print('Delete Status: ' + str(deleteResponse.status))
     print('Code: ' + str(deleteResponse.code))
-    print('Message: ' + str(deleteResponsstr(e)))
+    print('Message: ' + str(deleteResponse.message))
     print('Result Count: ' + str(len(deleteResponse.results)))
     print('Results: ' + str(deleteResponse.results))
 

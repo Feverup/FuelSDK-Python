@@ -17,7 +17,7 @@ try:
     postResponse = postList.post()
     print('Post Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponsstr(e)))
+    print('Message: ' + str(postResponse.message))
     print('Result Count: ' + str(len(postResponse.results)))
     print('Results: ' + str(postResponse.results))
     
@@ -29,7 +29,7 @@ try:
         AddSubResponse = stubObj.AddSubscriberToList("AddSubTesting@bh.exacttarget.com", [newListID])
         print('AddSubResponse Status: ' + str(AddSubResponse.status))
         print('Code: ' + str(AddSubResponse.code))
-        print('Message: ' + str(AddSubResponsstr(e)))
+        print('Message: ' + str(AddSubResponse.message))
         print('Result Count: ' + str(len(AddSubResponse.results)))
         print('Results: ' + str(AddSubResponse.results))
                 
@@ -41,7 +41,7 @@ try:
         deleteResponse = deleteSub.delete()
         print('Delete Status: ' + str(deleteResponse.status))
         print('Code: ' + str(deleteResponse.code))
-        print('Message: ' + str(deleteResponsstr(e)))
+        print('Message: ' + str(deleteResponse.message))
         print('Results Length: ' + str(len(deleteResponse.results)))
         print('Results: ' + str(deleteResponse.results))
 

@@ -16,7 +16,7 @@ try:
     getResponse = getBounceEvent.get()
     print ('Retrieve Status: ' + str(getResponse.status) )
     print ('Code: ' + str(getResponse.code) )
-    print ('Message: ' + str(getResponsstr(e)) )
+    print ('Message: ' + str(getResponse.message) )
     print ('MoreResults: ' + str(getResponse.more_results) )
     print ('RequestID: ' + str(getResponse.request_id) )
     print ('Results Length: ' + str(len(getResponse.results)) )
@@ -27,7 +27,7 @@ try:
         getResponse = getBounceEvent.getMoreResults()
         print ('Retrieve Status: ' + str(getResponse.status))
         print ('Code: ' + str(getResponse.code))
-        print ('Message: ' + str(getResponsstr(e)))
+        print ('Message: ' + str(getResponse.message))
         print ('MoreResults: ' + str(getResponse.more_results))
         print ('RequestID: ' + str(getResponse.request_id))
         print ('Results Length: ' + str(len(getResponse.results)))
@@ -39,24 +39,24 @@ try:
     getBounceEvent.auth_stub = stubObj    
     getBounceEvent.props = ["SendID","SubscriberKey","EventDate","Client.ID","EventType","BatchID","TriggeredSendDefinitionObjectID","PartnerKey"]    
     getResponse = getBounceEvent.get
-    print('Retrieve Status: ') + str(getResponse.status)
-    print('Code: ') + str(getResponse.code)
-    print('Message: ') + str(getResponsstr(e))
-    print('MoreResults: ') + str(getResponse.more_results)
-    print('RequestID: ') + str(getResponse.request_id)
-    print('Results Length: ') + str(len(getResponse.results))
+    print('Retrieve Status: ' + str(getResponse.status)
+    print('Code: ' + str(getResponse.code)
+    print('Message: ' + str(getResponse.message)
+    print('MoreResults: ' + str(getResponse.more_results)
+    print('RequestID: ' + str(getResponse.request_id)
+    print('Results Length: ' + str(len(getResponse.results))
     # Since this could potentially return a large number of results, we do not want to print the results
-    #print('Results: ') + str(getResponse.results)
+    #print('Results: ' + str(getResponse.results)
     
     while getResponse.moreResults do 
         print('>>> Continue Retrieve All BounceEvents with GetMoreResults')
         getResponse = getBounceEvent.getMoreResults
-        print('Retrieve Status: ') + str(getResponse.status)
-        print('Code: ') + str(getResponse.code)
-        print('Message: ') + str(getResponsstr(e))
-        print('MoreResults: ') + str(getResponse.more_results)
-        print('RequestID: ') + str(getResponse.request_id)
-        print('Results Length: ') + str(len(getResponse.results))
+        print('Retrieve Status: ' + str(getResponse.status)
+        print('Code: ' + str(getResponse.code)
+        print('Message: ' + str(getResponse.message)
+        print('MoreResults: ' + str(getResponse.more_results)
+        print('RequestID: ' + str(getResponse.request_id)
+        print('Results Length: ' + str(len(getResponse.results))
     end 
     '''
 

@@ -15,7 +15,7 @@ try:
     getResponse = getCamp.get()
     print( 'Retrieve Status: ' + str(getResponse.status))
     print( 'Code: ' + str(getResponse.code))
-    print( 'Message: ' + str(getResponsstr(e)))
+    print( 'Message: ' + str(getResponse.message))
     print( 'MoreResults: ' + str(getResponse.more_results))
     if 'count' in getResponse.results:
         print( 'Results(Items) Length: ' + str(len(getResponse.results['items'])))
@@ -28,7 +28,7 @@ try:
         print( str(getResponse))
         print( 'Retrieve Status: ' + str(getResponse.status))
         print( 'Code: ' + str(getResponse.code))
-        print( 'Message: ' + str(getResponsstr(e)))
+        print( 'Message: ' + str(getResponse.message))
         print( 'MoreResults: ' + str(getResponse.more_results))
         print( 'RequestID: ' + str(getResponse.request_id))
         if 'count' in getResponse.results:
@@ -42,7 +42,7 @@ try:
     postResponse = postCamp.post()
     print( 'Post Status: ' + str(postResponse.status))
     print( 'Code: ' + str(postResponse.code))
-    print( 'Message: ' + str(postResponsstr(e)))
+    print( 'Message: ' + str(postResponse.message))
     print( 'Results: ' + str(postResponse.results))
     print( '-----------------------------')
 
@@ -58,7 +58,7 @@ try:
         getResponse = getCamp.get()
         print( 'Retrieve Status: ' + str(getResponse.status))
         print( 'Code: ' + str(getResponse.code))
-        print( 'Message: ' + str(getResponsstr(e)))
+        print( 'Message: ' + str(getResponse.message))
         print( 'Results: ' + str(getResponse.results))
         print( '-----------------------------')
 
@@ -70,7 +70,7 @@ try:
         postResponse = patchCamp.patch()
         print( 'Patch Status: ' + str(postResponse.status))
         print( 'Code: ' + str(postResponse.code))
-        print( 'Message: ' + str(postResponsstr(e)))
+        print( 'Message: ' + str(postResponse.message))
         print( 'Results: ' + str(postResponse.results))
         print( '-----------------------------')
     
@@ -82,7 +82,7 @@ try:
         getResponse = getCamp.get()
         print( 'Retrieve Status: ' + str(getResponse.status))
         print( 'Code: ' + str(getResponse.code))
-        print( 'Message: ' + str(getResponsstr(e)))
+        print( 'Message: ' + str(getResponse.message))
         print( 'Results: ' + str(getResponse.results))
         print( '-----------------------------')
 
@@ -94,7 +94,7 @@ try:
         postResponse = postCampAsset.post()
         print( 'Post Status: ' + str(postResponse.status))
         print( 'Code: ' + str(postResponse.code))
-        print( 'Message: ' + str(postResponsstr(e)))
+        print( 'Message: ' + str(postResponse.message))
         print( 'Results: ' + str(postResponse.results))
         print( '-----------------------------')
 
@@ -110,7 +110,7 @@ try:
         getResponse = getCampAsset.get()
         print( 'Retrieve Status: ' + str(getResponse.status))
         print( 'Code: ' + str(getResponse.code))
-        print( 'Message: ' + str(getResponsstr(e)))
+        print( 'Message: ' + str(getResponse.message))
         print( 'Results: ' + str(getResponse.results))
         print( '-----------------------------')
 
@@ -122,7 +122,7 @@ try:
         getResponse = getCampAsset.get()
         print( 'Retrieve Status: ' + str(getResponse.status))
         print( 'Code: ' + str(getResponse.code))
-        print( 'Message: ' + str(getResponsstr(e)))
+        print( 'Message: ' + str(getResponse.message))
         print( 'Results: ' + str(getResponse.results))
         print( '-----------------------------')
 
@@ -134,7 +134,7 @@ try:
         deleteResponse = deleteCampAsset.delete()
         print( 'Delete Status: ' + str(deleteResponse.status))
         print( 'Code: ' + str(deleteResponse.code))
-        print( 'Message: ' + str(deleteResponsstr(e)))
+        print( 'Message: ' + str(deleteResponse.message))
         print( 'Results: ' + str(deleteResponse.results))
         print( '-----------------------------')
 
@@ -146,7 +146,7 @@ try:
         getResponse = getCampAsset.get()
         print( 'Retrieve Status: ' + str(getResponse.status))
         print( 'Code: ' + str(getResponse.code))
-        print( 'Message: ' + str(getResponsstr(e)))
+        print( 'Message: ' + str(getResponse.message))
         print( 'Results: ' + str(getResponse.results))
         print( '-----------------------------')
 
@@ -158,7 +158,7 @@ try:
         deleteResponse = deleteCamp.delete()
         print( 'Delete Status: ' + str(deleteResponse.status))
         print( 'Code: ' + str(deleteResponse.code))
-        print( 'Message: ' + str(deleteResponsstr(e)))
+        print( 'Message: ' + str(deleteResponse.message))
         print( 'Results: ' + str(deleteResponse.results))
         print( '-----------------------------')
 

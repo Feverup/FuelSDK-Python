@@ -18,7 +18,7 @@ try:
     postResponse = postList.post()
     print('Post Status: ' + str(postResponse.status))
     print('Code: ' + str(postResponse.code))
-    print('Message: ' + str(postResponsstr(e)))
+    print('Message: ' + str(postResponse.message))
     print('Result Count: ' + str(len(postResponse.results)))
     print('Results: ' + str(postResponse.results))
     
@@ -36,7 +36,7 @@ try:
         postResponse = postSub.post()
         print('Post Status: ' + str(postResponse.status))
         print('Code: ' + str(postResponse.code))
-        print('Message: ' + str(postResponsstr(e)))
+        print('Message: ' + str(postResponse.message))
         print('Result Count: ' + str(len(postResponse.results)))
         print('Results: ' + str(postResponse.results))
        
@@ -52,7 +52,7 @@ try:
                 patchResponse = patchSub.patch()
                 print('Patch Status: ' + str(patchResponse.status))
                 print('Code: ' + str(patchResponse.code))
-                print('Message: ' + str(patchResponsstr(e)))
+                print('Message: ' + str(patchResponse.message))
                 print('Result Count: ' + str(len(patchResponse.results)))
                 print('Results: ' + str(patchResponse.results))
         
@@ -65,7 +65,7 @@ try:
         getResponse = getListSubs.get()
         print('Retrieve Status: ' + str(getResponse.status))
         print('Code: ' + str(getResponse.code))
-        print('Message: ' + str(getResponsstr(e)))
+        print('Message: ' + str(getResponse.message))
         print('MoreResults: ' + str(getResponse.more_results))
         print('Results Length: ' + str(len(getResponse.results)))
         print('Results: ' + str(getResponse.results))
@@ -78,7 +78,7 @@ try:
         deleteResponse = deleteSub.delete()
         print('Delete Status: ' + str(deleteResponse.status))
         print('Code: ' + str(deleteResponse.code))
-        print('Message: ' + str(deleteResponsstr(e)))
+        print('Message: ' + str(deleteResponse.message))
         print('Results Length: ' + str(len(deleteResponse.results)))
         print('Results: ' + str(deleteResponse.results))
 

@@ -18,7 +18,7 @@ try:
     createDEResponse = stubObj.CreateDataExtensions([deOne, deTwo])
     print('CreateDataExtensions Status: ' + str(createDEResponse.status))
     print('Code: ' + str(createDEResponse.code))
-    print('Message: ' + str(createDEResponsstr(e)))
+    print('Message: ' + str(createDEResponse.message))
     print('Results Length: ' + str(len(createDEResponse.results)))
     print('Results: ' + str(createDEResponse.results))
     
@@ -31,7 +31,7 @@ try:
     delResponse = de5.delete()
     print('Delete Status: ' + str(delResponse.status))
     print('Code: ' + str(delResponse.code))
-    print('Message: ' + str(delResponsstr(e)))
+    print('Message: ' + str(delResponse.message))
     print('Results: ' + str(delResponse.results))
     
     # Delete deTwo
@@ -42,7 +42,7 @@ try:
     delResponse = de5.delete()
     print('Delete Status: ' + str(delResponse.status))
     print('Code: ' + str(delResponse.code))
-    print('Message: ' + str(delResponsstr(e)))
+    print('Message: ' + str(delResponse.message))
     print('Results: ' + str(delResponse.results))
 
 except Exception as e:

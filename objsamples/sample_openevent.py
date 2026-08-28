@@ -16,19 +16,19 @@ try:
     getResponse = getOpenEvent.get()
     print('Retrieve Status: ' + str(getResponse.status))
     print('Code: ' + str(getResponse.code))
-    print('Message: ' + str(getResponsstr(e)))
+    print('Message: ' + str(getResponse.message))
     print('MoreResults: ' + str(getResponse.more_results))
     print('RequestID: ' + str(getResponse.request_id))
     print('Results Length: ' + str(len(getResponse.results)))
     # Since this could potentially return a large number of results, we do not want to print the results
-    #print('Results: ') + str(getResponse.results)
+    #print('Results: ' + str(getResponse.results)
 
     while getResponse.more_results: 
         print('>>> Continue Retrieve Filtered OpenEvents with GetMoreResults')
         getResponse = getOpenEvent.getMoreResults()
         print('Retrieve Status: ' + str(getResponse.status))
         print('Code: ' + str(getResponse.code))
-        print('Message: ' + str(getResponsstr(e)))
+        print('Message: ' + str(getResponse.message))
         print('MoreResults: ' + str(getResponse.more_results))
         print('RequestID: ' + str(getResponse.request_id))
         print('Results Length: ' + str(len(getResponse.results)))
@@ -40,24 +40,24 @@ try:
     getOpenEvent.auth_stub = stubObj
     getOpenEvent.props = ["SendID","SubscriberKey","EventDate","Client.ID","EventType","BatchID","TriggeredSendDefinitionObjectID","PartnerKey"]
     getResponse = getOpenEvent.get()
-    print('Retrieve Status: ') + str(getResponse.status)
-    print('Code: ') + str(getResponse.code)
-    print('Message: ') + str(getResponsstr(e))
-    print('MoreResults: ') + str(getResponse.more_results)
-    print('RequestID: ') + str(getResponse.request_id)
-    print('Results Length: ') + str(len(getResponse.results))
+    print('Retrieve Status: ' + str(getResponse.status)
+    print('Code: ' + str(getResponse.code)
+    print('Message: ' + str(getResponse.message)
+    print('MoreResults: ' + str(getResponse.more_results)
+    print('RequestID: ' + str(getResponse.request_id)
+    print('Results Length: ' + str(len(getResponse.results))
     # Since this could potentially return a large number of results, we do not want to print the results
-    #print('Results: ') + str(getResponse.results)
+    #print('Results: ' + str(getResponse.results)
     
     while getResponse.more_results: 
         print('>>> Continue Retrieve All OpenEvents with GetMoreResults')
         getResponse = getOpenEvent.getMoreResults()
-        print('Retrieve Status: ') + str(getResponse.status)
-        print('Code: ') + str(getResponse.code)
-        print('Message: ') + str(getResponsstr(e))
-        print('MoreResults: ') + str(getResponse.more_results)
-        print('RequestID: ') + str(getResponse.request_id)
-        print('Results Length: ') + str(len(getResponse.results))
+        print('Retrieve Status: ' + str(getResponse.status)
+        print('Code: ' + str(getResponse.code)
+        print('Message: ' + str(getResponse.message)
+        print('MoreResults: ' + str(getResponse.more_results)
+        print('RequestID: ' + str(getResponse.request_id)
+        print('Results Length: ' + str(len(getResponse.results))
     '''
 
 except Exception as e:
