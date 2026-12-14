@@ -3,9 +3,11 @@ import logging
 import configparser
 import time
 import json
+import tempfile
 
 import jwt
 import requests
+import suds.cache
 import suds.client
 import suds.wsse
 from suds.sax.element import Element
@@ -246,7 +248,8 @@ class ET_Client(object):
         if self.soap_endpoint is None or not self.soap_endpoint:
             self.soap_endpoint = self.get_soap_endpoint()
 
-        self.soap_client = suds.client.Client(self.wsdl_file_url, faults=False, cachingpolicy=1)
+        wsdl_cache = suds.cache.ObjectCache(location=os.path.join(tempfile.gettempdir(), 'fuelsdk-suds-cache'), days=1)
+        self.soap_client = suds.client.Client(self.wsdl_file_url, faults=False, cachingpolicy=1, cache=wsdl_cache)
         self.soap_client.set_options(location=self.soap_endpoint)
         self.soap_client.set_options(headers={'user-agent' : 'FuelSDK-Python-v1.3.0'})
 
